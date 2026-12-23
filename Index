@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIKAL EDUCATION HUB | Class 8–12 Free Nepali Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #0284c7;
+            --success: #059669;
+            --danger: #dc2626;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --radius: 14px;
+            --shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+        .logo-icon {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff; font-weight: 800; display: grid; place-items: center;
+        }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-text strong { font-size: 1rem; color: var(--primary-dark); }
+        .logo-text small { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.8px; }
+
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-item {
+            text-decoration: none; color: var(--text-muted); font-weight: 600;
+            font-size: 0.9rem; background: none; border: none; cursor: pointer;
+            padding: 7px 10px; border-radius: 8px; transition: 0.2s;
+        }
+        .nav-item:hover, .nav-item.active { color: var(--primary); background: var(--primary-light); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+        .menu-toggle span { width: 24px; height: 2.5px; background: var(--text); border-radius: 2px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 18px; border-radius: 10px; font-weight: 600;
+            font-size: 0.9rem; cursor: pointer; border: none; transition: 0.2s; text-decoration: none;
+        }
+        .btn-sm { padding: 8px 14px; font-size: 0.84rem; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary-light); }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        /* Views */
+        .page-view { display: none; animation: fadeIn 0.25s ease; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0284c7 100%);
+            color: #fff; padding: 48px 0; text-align: center;
+            border-radius: 0 0 24px 24px;
+        }
+        .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 10px; }
+        .hero p { color: #e0f2fe; max-width: 600px; margin: 0 auto 22px; font-size: 0.98rem; }
+        .search-box-hero {
+            display: flex; max-width: 560px; margin: 0 auto 24px;
+            background: #fff; padding: 6px; border-radius: 12px; gap: 8px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+        }
+        .search-box-hero input { flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 0.95rem; }
+
+        /* One-Click Class Grid */
+        .class-grid-hero {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+            max-width: 900px; margin: 0 auto;
+        }
+        .class-tile {
+            background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+            color: #fff; padding: 16px 12px; border-radius: 12px; cursor: pointer;
+            transition: 0.2s; text-align: center;
+        }
+        .class-tile:hover { background: #fff; color: var(--primary-dark); transform: translateY(-2px); }
+        .class-tile strong { display: block; font-size: 1.15rem; }
+        .class-tile small { font-size: 0.78rem; opacity: 0.9; }
+
+        /* Sections */
+        .section { padding: 36px 0; }
+        .section-header { margin-bottom: 20px; }
+        .section-header h2 { font-size: 1.45rem; color: var(--primary-dark); }
+        .section-header p { color: var(--text-muted); font-size: 0.92rem; }
+        .flex-between { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+
+        .page-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 34px 0; }
+        .page-banner h1 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 4px; }
+        .page-banner p { color: #dbeafe; font-size: 0.94rem; }
+
+        /* Cards */
+        .card-grid { display: grid; gap: 16px; }
+        .cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .cols-2 { grid-template-columns: repeat(2, 1fr); }
+        .card, .feature-card, .material-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+        }
+        .feature-card { cursor: pointer; transition: 0.2s; }
+        .feature-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+        .icon-circle {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--primary-light); color: var(--primary);
+            font-weight: 800; display: grid; place-items: center; margin-bottom: 10px;
+        }
+        .feature-card h3 { font-size: 1.02rem; margin-bottom: 4px; }
+        .feature-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+        .material-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+        .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--primary-light); color: var(--primary); }
+        .badge-year { background: #e0f2fe; color: #0369a1; }
+        .badge-pdf { background: #fef3c7; color: #92400e; }
+        .badge-unlocked { background: #dcfce7; color: #166534; }
+        .material-card h3 { font-size: 1rem; margin-bottom: 4px; }
+        .material-card p { font-size: 0.86rem; color: var(--text-muted); }
+        .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* Clean Class 12 Q&A Section */
+        .qa-box { margin-top: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+        .qa-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+        .qa-item summary {
+            padding: 13px 16px; font-weight: 600; font-size: 0.94rem;
+            cursor: pointer; background: var(--bg); color: var(--primary-dark);
+            list-style: none; display: flex; justify-content: space-between; align-items: center;
+        }
+        .qa-item summary::after { content: "+"; font-size: 1.2rem; color: var(--primary); }
+        .qa-item[open] summary::after { content: "−"; }
+        .qa-answer { padding: 14px 16px; font-size: 0.92rem; color: var(--text); border-top: 1px solid var(--border); background: #fff; }
+
+        /* Filters */
+        .filter-bar {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+            background: var(--surface); padding: 14px; border-radius: var(--radius);
+            border: 1px solid var(--border); margin-bottom: 20px;
+        }
+        .advanced-filter { grid-template-columns: 1.5fr repeat(4, 1fr) auto; }
+        input, select, textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+            border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: #fff;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+
+        .pdf-upload-box {
+            border: 1.5px dashed #94a3b8; border-radius: 10px;
+            padding: 12px; background: var(--bg);
+        }
+        .pdf-upload-box label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); margin-bottom: 6px; }
+        .pdf-status-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; }
+
+        .subject-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 0.84rem; font-weight: 500; }
+        .chip.active, .chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        /* Ad Slot */
+        .ad-slot {
+            margin: 14px 0; padding: 14px; border: 1.5px dashed #94a3b8;
+            border-radius: 10px; background: #f1f5f9; text-align: center;
+            color: var(--text-muted); font-size: 0.84rem;
+        }
+
+        /* Quiz */
+        .quiz-card { max-width: 720px; margin: 0 auto; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 600; }
+        .timer-badge { background: #fee2e2; color: var(--danger); padding: 4px 12px; border-radius: 999px; }
+        .progress-track { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+        .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+        .option-btn { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-size: 0.94rem; }
+        .option-btn.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+        .quiz-actions { display: flex; justify-content: space-between; gap: 10px; }
+        .score-circle { width: 110px; height: 110px; border-radius: 50%; background: var(--primary-light); border: 5px solid var(--primary); color: var(--primary-dark); font-size: 1.7rem; font-weight: 800; display: grid; place-items: center; margin: 14px auto; }
+        .review-item { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.88rem; }
+        .review-item.correct { border-left: 4px solid var(--success); }
+        .review-item.wrong { border-left: 4px solid var(--danger); }
+
+        /* Forms & Tables */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .stack-form { display: flex; flex-direction: column; gap: 10px; }
+        .table-responsive { overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .data-table th, .data-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+
+        /* Notice */
+        .notice-box { background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.88rem; }
+
+        /* Footer */
+        .footer { background: #0f172a; color: #cbd5e1; padding: 34px 0 18px; margin-top: 36px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 24px; padding-bottom: 24px; }
+        .footer h3, .footer h4 { color: #fff; margin-bottom: 10px; }
+        .footer ul { list-style: none; }
+        .footer li { margin-bottom: 5px; }
+        .footer a { color: #94a3b8; text-decoration: none; font-size: 0.88rem; }
+        .footer a:hover { color: #fff; }
+        .footer-bottom { border-top: 1px solid #1e293b; text-align: center; padding-top: 14px; font-size: 0.82rem; }
+
+        /* Modal & Toast */
+        .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.58); display: grid; place-items: center; padding: 16px; z-index: 2000; }
+        .modal-content { background: #fff; width: 100%; max-width: 520px; border-radius: 16px; padding: 22px; position: relative; box-shadow: 0 24px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+        .modal-body-box { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 10px; font-size: 0.9rem; margin: 12px 0; }
+        .ad-lock-box { border: 2px dashed var(--primary); background: var(--primary-light); border-radius: 12px; padding: 16px; text-align: center; margin: 12px 0; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 0.88rem; z-index: 3000; }
+        .hidden { display: none !important; }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .class-grid-hero { grid-template-columns: repeat(2, 1fr); }
+            .cols-3, .cols-2, .footer-grid { grid-template-columns: 1fr; }
+            .advanced-filter { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            .nav-links {
+                display: none; position: absolute; top: 68px; left: 0; right: 0;
+                background: #fff; flex-direction: column; align-items: stretch;
+                padding: 14px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+            }
+            .nav-links.open { display: flex; }
+            .filter-bar, .advanced-filter, .form-grid { grid-template-columns: 1fr; }
+            .search-box-hero { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Clean One-Click Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo" data-route="home">
+                <span class="logo-icon">BE</span>
+                <div class="logo-text">
+                    <strong>BIKAL</strong>
+                    <small>EDUCATION HUB</small>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-item active" data-route="home">Home</a>
+                <a href="#library" class="nav-item" data-route="library">All Notes</a>
+                <a href="#class-12" class="nav-item" data-route="class-12">Class 12 Q&amp;A</a>
+                <a href="#mcq" class="nav-item" data-route="mcq">MCQ Exam</a>
+                <a href="#admin" class="nav-item" data-route="admin">Admin</a>
+                <a href="#contact" class="nav-item" data-route="contact">Contact</a>
+                <button class="btn btn-primary btn-sm" id="openAuthBtn">Login</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="page-view active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Bikal Education Hub</h1>
+                    <p>Free notes, model questions, past papers, and online MCQ exams for Nepali students from Class 8 to 12. Pick your class below in one click.</p>
+
+                    <div class="search-box-hero">
+                        <input type="text" id="heroSearchInput" placeholder="Search subject, SEE, NEB, Physics, Math...">
+                        <button class="btn btn-primary" id="heroSearchBtn">Search</button>
+                    </div>
+
+                    <div class="class-grid-hero">
+                        <button class="class-tile" data-route="class-8"><strong>Class 8</strong><small>BLE Notes &amp; Sets</small></button>
+                        <button class="class-tile" data-route="class-9"><strong>Class 9</strong><small>Foundation</small></button>
+                        <button class="class-tile" data-route="class-10"><strong>Class 10</strong><small>SEE Board Hub</small></button>
+                        <button class="class-tile" data-route="class-11"><strong>Class 11</strong><small>NEB Notes</small></button>
+                        <button class="class-tile" data-route="class-12"><strong>Class 12</strong><small>NEB Q&amp;A Hub</small></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section">
+                <div class="ad-slot">Advertisement Space (Adsterra Banner Placeholder)</div>
+
+                <div class="section-header">
+                    <h2>Quick Tools</h2>
+                    <p>Everything is organized so you can find what you need instantly.</p>
+                </div>
+                <div class="card-grid cols-3">
+                    <div class="feature-card" data-route="library">
+                        <div class="icon-circle">N</div>
+                        <h3>Notes &amp; Model Papers</h3>
+                        <p>Browse and filter all Class 8–12 resources by subject and year.</p>
+                    </div>
+                    <div class="feature-card" data-route="class-12">
+                        <div class="icon-circle">Q</div>
+                        <h3>Class 12 Questions &amp; Answers</h3>
+                        <p>Clean, expandable Q&amp;A for Physics, Chemistry, and Computer Science.</p>
+                    </div>
+                    <div class="feature-card" data-route="mcq">
+                        <div class="icon-circle">M</div>
+                        <h3>Online MCQ Exam</h3>
+                        <p>Timed multiple-choice test with automatic score and answer review.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section">
+                <div class="section-header flex-between">
+                    <div>
+                        <h2>Popular Study Materials</h2>
+                        <p>PDFs require 1 ad unlock before opening.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" data-route="library">View All</button>
+                </div>
+                <div class="card-grid cols-3" id="featuredMaterials"></div>
+            </div>
+        </section>
+
+        <!-- CLASS VIEW (8, 9, 10, 11, 12) -->
+        <section id="view-class" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1 id="classTitle">Class 10 (SEE)</h1>
+                    <p id="classSubtitle">All notes, model sets, and past papers organized cleanly.</p>
+                </div>
+            </div>
+            <div class="container section">
+                <div class="filter-bar">
+                    <select id="classSubjectFilter"><option value="All">All Subjects</option></select>
+                    <select id="classTypeFilter">
+                        <option value="All">All Types</option>
+                        <option value="Model Question">Model Question</option>
+                        <option value="Previous Year">Previous Year</option>
+                        <option value="Chapter-wise Question">Chapter-wise Question</option>
+                        <option value="Notes & Solution">Notes &amp; Solution</option>
+                    </select>
+                    <select id="classYearFilter"><option value="All">All Years</option></select>
+                </div>
+
+                <div class="subject-chips" id="classSubjectChips"></div>
+                <div class="card-grid cols-3" id="classMaterialsGrid"></div>
+
+                <!-- Clean Class 12 Q&A Section -->
+                <div id="class12QaSection" class="qa-box hidden">
+                    <div class="section-header flex-between">
+                        <div>
+                            <h2>Class 12 NEB Important Questions &amp; Answers</h2>
+                            <p>Tap any question below to view the answer instantly.</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="window.print()">Print Q&amp;A</button>
+                    </div>
+                    <div id="class12QaList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIBRARY VIEW -->
+        <section id="view-library" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>All Study Resources</h1>
+                    <p>Filter by class, subject, type, or year.</p>
+                </div>
+            </div>
+            <div class="container section">
+                <div class="filter-bar advanced-filter">
+                    <input type="text" id="libSearchInput" placeholder="Search title or subject...">
+                    <select id="libClassFilter">
+                        <option value="All">All Classes</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                    <select id="libSubjectFilter"><option value="All">All Subjects</option></select>
+                    <select id="libTypeFilter">
+                        <option value="All">All Types</option>
+                        <option value="Model Question">Model Question</option>
+                        <option value="Previous Year">Previous Year</option>
+                        <option value="Chapter-wise Question">Chapter-wise Question</option>
+                        <option value="Notes & Solution">Notes &amp; Solution</option>
+                    </select>
+                    <select id="libYearFilter"><option value="All">All Years</option></select>
+                    <button class="btn btn-outline btn-sm" id="resetFiltersBtn">Reset</button>
+                </div>
+                <p style="margin-bottom:14px;font-weight:600;color:var(--text-muted);" id="libResultCount">Showing 0 materials</p>
+                <div class="card-grid cols-3" id="libraryMaterialsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ONLINE MCQ EXAM -->
+        <section id="view-mcq" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Online MCQ Exam</h1>
+                    <p>Choose your class and start a timed practice test.</p>
+                </div>
+            </div>
+            <div class="container section">
+                <div id="quizSetup" class="card quiz-card">
+                    <h2 style="margin-bottom:12px;">Start Quiz</h2>
+                    <div class="form-grid">
+                        <select id="quizClass">
+                            <option value="All">Mixed (Class 8–12)</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                        <select id="quizDuration">
+                            <option value="60">1 Minute</option>
+                            <option value="180" selected>3 Minutes</option>
+                            <option value="300">5 Minutes</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="startQuizBtn">Start Exam</button>
+                </div>
+
+                <div id="quizActive" class="card quiz-card hidden">
+                    <div class="quiz-header">
+                        <span id="quizProgress">Question 1</span>
+                        <span class="timer-badge" id="quizTimer">03:00</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="quizProgressBar"></div></div>
+                    <h2 id="quizQuestionText">Question</h2>
+                    <div id="quizOptions" class="options-list"></div>
+                    <div class="quiz-actions">
+                        <button class="btn btn-outline" id="prevQuestionBtn">Previous</button>
+                        <button class="btn btn-primary" id="nextQuestionBtn">Next</button>
+                        <button class="btn btn-success hidden" id="submitQuizBtn">Submit</button>
+                    </div>
+                </div>
+
+                <div id="quizResult" class="card quiz-card hidden">
+                    <div style="text-align:center;margin-bottom:18px;">
+                        <h2>Exam Completed!</h2>
+                        <div class="score-circle" id="scorePercentage">0%</div>
+                        <p id="scoreDetails"></p>
+                        <button class="btn btn-primary" id="retakeQuizBtn" style="margin-top:12px;">Retake Exam</button>
+                    </div>
+                    <div id="answerReview"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN DEMO (PDF ADDING SECTION) -->
+        <section id="view-admin" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Admin Dashboard (Demo)</h1>
+                    <p>Add materials and attach PDF files or links for students.</p>
+                </div>
+            </div>
+            <div class="container section">
+                <div class="notice-box">
+                    <strong>Note:</strong> Local PDF files picked from your phone work for this browser session only (<code>blob:</code> URLs vanish after a full reload). Paste a direct <code>https://</code> PDF link to keep it saved across reloads.
+                </div>
+                <div class="card-grid cols-2">
+                    <div class="card">
+                        <h3 style="margin-bottom:10px;">Add Material &amp; PDF</h3>
+                        <form id="adminMaterialForm" class="stack-form">
+                            <input type="text" id="admTitle" placeholder="Title" required>
+                            <div class="form-grid">
+                                <select id="admClass"><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select>
+                                <input type="text" id="admSubject" placeholder="Subject" required>
+                            </div>
+                            <div class="form-grid">
+                                <select id="admType"><option value="Model Question">Model Question</option><option value="Previous Year">Previous Year</option><option value="Chapter-wise Question">Chapter-wise Question</option><option value="Notes & Solution">Notes &amp; Solution</option></select>
+                                <input type="number" id="admYear" value="2082" required>
+                            </div>
+                            <div class="pdf-upload-box">
+                                <label for="admPdfInput">Add PDF File (Session Preview) or PDF URL</label>
+                                <input type="file" id="admPdfInput" accept="application/pdf,.pdf">
+                                <input type="url" id="admPdfUrl" placeholder="https://example.com/class12-notes.pdf (saved across reloads)" style="margin-top:8px;">
+                                <p id="admPdfStatus" class="pdf-status-text">No PDF selected yet.</p>
+                            </div>
+                            <textarea id="admSummary" rows="3" placeholder="Short summary or content..." required></textarea>
+                            <button type="submit" class="btn btn-primary">Add Material</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom:10px;">Saved Materials (<span id="adminCount">0</span>)</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead><tr><th>Title</th><th>Class</th><th>PDF</th><th>Action</th></tr></thead>
+                                <tbody id="adminTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="view-contact" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p>Request notes or send feedback.</p>
+                </div>
+            </div>
+            <div class="container section">
+                <div class="card" style="max-width:640px;margin:0 auto;">
+                    <form id="contactForm" class="stack-form">
+                        <input type="text" required placeholder="Full Name">
+                        <input type="email" required placeholder="Email Address">
+                        <input type="text" required placeholder="Class / Subject">
+                        <textarea rows="4" required placeholder="Your message..."></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                    <p id="contactStatus" style="margin-top:10px;color:var(--success);font-weight:600;"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>BIKAL EDUCATION HUB</h3>
+                <p style="font-size:0.88rem;color:#94a3b8;">Simple, free study platform for Nepali students from Class 8 to 12.</p>
+            </div>
+            <div>
+                <h4>Classes</h4>
+                <ul>
+                    <li><a href="#class-8" data-route="class-8">Class 8 (BLE)</a></li>
+                    <li><a href="#class-9" data-route="class-9">Class 9</a></li>
+                    <li><a href="#class-10" data-route="class-10">Class 10 (SEE)</a></li>
+                    <li><a href="#class-11" data-route="class-11">Class 11 (NEB)</a></li>
+                    <li><a href="#class-12" data-route="class-12">Class 12 (NEB)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#library" data-route="library">All Notes</a></li>
+                    <li><a href="#mcq" data-route="mcq">MCQ Exam</a></li>
+                    <li><a href="#admin" data-route="admin">Admin</a></li>
+                    <li><a href="#contact" data-route="contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Bikal Education Hub.</div>
+    </footer>
+
+    <!-- 1-Ad Unlock Modal (Before Opening PDF) -->
+    <div id="adUnlockModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="closeAdUnlockBtn">&times;</button>
+            <span class="badge badge-pdf">Ad Lock • 1 of 1</span>
+            <h2 style="margin:6px 0;">Unlock PDF</h2>
+            <p id="adUnlockTitle" style="font-size:0.88rem;color:var(--text-muted);"></p>
+
+            <div class="ad-lock-box">
+                <strong>Sponsored Ad Slot (Adsterra / Banner Placeholder)</strong>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">Wait for the timer or tap "Visit Sponsor Ad" to complete Ad 1/1.</p>
+                <button type="button" class="btn btn-outline btn-sm" id="sponsorAdBtn" style="margin-top:10px;">Visit Sponsor Ad (Counts as Ad 1)</button>
+            </div>
+
+            <p id="adCountdownText" style="font-size:0.88rem;font-weight:600;text-align:center;margin-bottom:10px;">Please wait 5s...</p>
+            <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="cancelAdUnlockBtn">Cancel</button>
+                <button type="button" class="btn btn-success btn-sm" id="confirmUnlockPdfBtn" disabled>Unlock &amp; Open PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="closePreviewBtn">&times;</button>
+            <span class="badge" id="modalClassBadge">Class</span>
+            <h2 id="modalTitle" style="margin:6px 0;">Title</h2>
+            <p id="modalMeta" style="font-size:0.86rem;color:var(--text-muted);"></p>
+            <div class="modal-body-box" id="modalSummary"></div>
+            <p id="modalPdfNote" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;"></p>
+            <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm hidden" id="modalPdfActionBtn">Unlock PDF (1 Ad)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="closePreviewBtn2">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="closeAuthBtn">&times;</button>
+            <h2 style="margin-bottom:12px;">Student Login (Demo)</h2>
+            <form id="loginForm" class="stack-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        const DEFAULT_MATERIALS = [
+            { id: 1, title: "Class 8 BLE Mathematics Model Question", classLevel: "8", subject: "Mathematics", type: "Model Question", year: "2082", summary: "Sets, Arithmetic, Algebra, Geometry, and Statistics practice set.", pdfUrl: null, pdfName: null },
+            { id: 2, title: "Class 8 Science: Force & Motion", classLevel: "8", subject: "Science", type: "Chapter-wise Question", year: "2081", summary: "Short and long questions on velocity, acceleration, and Newton's laws.", pdfUrl: null, pdfName: null },
+            { id: 3, title: "Class 9 Compulsory English Notes", classLevel: "9", subject: "English", type: "Notes & Solution", year: "2081", summary: "Summaries, comprehension tips, and solved tense/voice grammar.", pdfUrl: null, pdfName: null },
+            { id: 4, title: "Class 9 Optional Math Past Paper", classLevel: "9", subject: "Optional Math", type: "Previous Year", year: "2080", summary: "Trigonometry, Vectors, Matrices, and Coordinate Geometry.", pdfUrl: null, pdfName: null },
+            { id: 5, title: "SEE Class 10 Science Past Paper", classLevel: "10", subject: "Science", type: "Previous Year", year: "2081", summary: "Board question paper covering Physics, Chemistry, Biology, and Astronomy.", pdfUrl: null, pdfName: null },
+            { id: 6, title: "SEE Class 10 Math Model Set", classLevel: "10", subject: "Mathematics", type: "Model Question", year: "2082", summary: "Mensuration, Compound Interest, Quadratic Equations, and Circle Theorems.", pdfUrl: null, pdfName: null },
+            { id: 7, title: "Class 10 Nepali Vyakaran Notes", classLevel: "10", subject: "Nepali", type: "Notes & Solution", year: "2081", summary: "Sandhi, Samas, Karak, and essay-writing outlines.", pdfUrl: null, pdfName: null },
+            { id: 8, title: "Class 11 Physics: Mechanics", classLevel: "11", subject: "Physics", type: "Chapter-wise Question", year: "2081", summary: "Kinematics, Work, Energy, Power, and Circular Motion numericals.", pdfUrl: null, pdfName: null },
+            { id: 9, title: "Class 11 Accountancy Journal Entries", classLevel: "11", subject: "Accountancy", type: "Notes & Solution", year: "2082", summary: "Double Entry, Ledger, Trial Balance, and Bank Reconciliation.", pdfUrl: null, pdfName: null },
+            { id: 10, title: "Class 12 NEB Chemistry Model Set", classLevel: "12", subject: "Chemistry", type: "Model Question", year: "2082", summary: "Volumetric Analysis, Organic Reactions, and Physical Chemistry.", pdfUrl: null, pdfName: null },
+            { id: 11, title: "Class 12 NEB Physics Past Paper", classLevel: "12", subject: "Physics", type: "Previous Year", year: "2081", summary: "Rotational Dynamics, Electricity, Magnetism, and Modern Physics.", pdfUrl: null, pdfName: null },
+            { id: 12, title: "Class 12 Computer Science: C Programming", classLevel: "12", subject: "Computer Science", type: "Notes & Solution", year: "2082", summary: "Functions, pointers, structures, and file handling examples.", pdfUrl: null, pdfName: null }
+        ];
+
+        const CLASS12_QA_BANK = [
+            { subject: "Physics", q: "Define angular momentum and state its conservation law.", a: "Angular momentum is the moment of linear momentum (L = r × p). When net external torque is zero, total angular momentum remains constant." },
+            { subject: "Physics", q: "What is Kirchhoff's junction rule based on?", a: "It is based on the conservation of electric charge: total current entering a junction equals total current leaving it." },
+            { subject: "Physics", q: "State Faraday's laws of electromagnetic induction.", a: "An EMF is induced whenever magnetic flux changes, and its magnitude is proportional to the rate of change of flux." },
+            { subject: "Chemistry", q: "Differentiate between order and molecularity of a reaction.", a: "Order is experimental and can be zero or fractional; molecularity is theoretical, always a positive integer, and applies to elementary steps." },
+            { subject: "Chemistry", q: "Define buffer solution with one example.", a: "A buffer resists pH changes when small amounts of acid or base are added (e.g., CH3COOH + CH3COONa)." },
+            { subject: "Computer Science", q: "What is the role of a pointer in C programming?", a: "A pointer stores the memory address of another variable, allowing indirect access, dynamic memory allocation, and efficient array/function handling." }
+        ];
+
+        const MCQ_BANK = [
+            { classLevel: "8", question: "What is the SI unit of Force?", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 1 },
+            { classLevel: "9", question: "Which blood cell helps in clotting of blood?", options: ["RBC", "WBC", "Platelets", "Plasma"], answer: 2 },
+            { classLevel: "10", question: "What is the acceleration due to gravity on Earth (approx.)?", options: ["9.8 m/s²", "6.67 m/s²", "1.6 m/s²", "3.0 × 10⁸ m/s"], answer: 0 },
+            { classLevel: "10", question: "If sin(θ) = 1/2, what is the acute angle θ?", options: ["45°", "60°", "30°", "90°"], answer: 2 },
+            { classLevel: "11", question: "Which of the following is a vector quantity?", options: ["Speed", "Mass", "Time", "Velocity"], answer: 3 },
+            { classLevel: "12", question: "In C programming, which symbol gets a variable's address?", options: ["*", "&", "#", "$"], answer: 1 },
+            { classLevel: "12", question: "Which gas is most abundant in Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"], answer: 2 }
+        ];
+
+        const STORAGE_KEY = "bikal_edu_materials_v5";
+        const sessionPdfMap = new Map();
+        const unlockedPdfIds = new Set();
+        let materials = loadMaterials();
+        let currentClassView = "10";
+        let pendingPdfBlobUrl = null;
+        let pendingPdfName = null;
+        let pendingUnlockItem = null;
+        let adUnlockTimer = null;
+        let adSecondsLeft = 5;
+        let adSponsorClicked = false;
+        let quizQuestions = [], currentQIndex = 0, userAnswers = [], quizTimerInterval = null, secondsRemaining = 180;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setupNavigation();
+            setupModals();
+            setupAdUnlockModal();
+            setupSearchAndFilters();
+            renderClass12Qa();
+            setupQuiz();
+            setupAdmin();
+            setupContact();
+            renderFeatured();
+            populateFilterOptions();
+            renderLibrary();
+            renderAdminTable();
+        });
+
+        function loadMaterials() {
+            try {
+                const s = localStorage.getItem(STORAGE_KEY);
+                if (s) {
+                    const parsed = JSON.parse(s);
+                    return parsed.map(item => ({
+                        ...item,
+                        pdfUrl: item.pdfUrl && item.pdfUrl.startsWith("blob:") ? null : (item.pdfUrl || null)
+                    }));
+                }
+            } catch (e) {}
+            return [...DEFAULT_MATERIALS];
+        }
+        function saveMaterials() {
+            try {
+                const serializable = materials.map(item => ({
+                    ...item,
+                    pdfUrl: item.pdfUrl && item.pdfUrl.startsWith("blob:") ? null : item.pdfUrl
+                }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+            } catch (e) {
+                showToast("Storage limit reached.");
+            }
+        }
+        function getMaterialPdfUrl(item) {
+            if (sessionPdfMap.has(item.id)) return sessionPdfMap.get(item.id);
+            return item.pdfUrl || null;
+        }
+        function rerenderAllCatalogs() {
+            populateFilterOptions();
+            renderFeatured();
+            renderLibrary();
+            renderClassFilteredGrid();
+            renderAdminTable();
+        }
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg; t.classList.remove("hidden");
+            setTimeout(() => t.classList.add("hidden"), 2500);
+        }
+
+        function navigateTo(route) {
+            document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+            document.querySelectorAll(".nav-item").forEach(a => a.classList.remove("active"));
+            document.getElementById("navLinks").classList.remove("open");
+
+            if (route.startsWith("class-")) {
+                currentClassView = route.replace("class-", "");
+                document.getElementById("view-class").classList.add("active");
+                renderClassPage(currentClassView);
+                if (currentClassView === "12") {
+                    const link = document.querySelector(`.nav-item[data-route="class-12"]`);
+                    if (link) link.classList.add("active");
+                }
+            } else {
+                const target = document.getElementById(`view-${route}`);
+                if (target) target.classList.add("active");
+                const link = document.querySelector(`.nav-item[data-route="${route}"]`);
+                if (link) link.classList.add("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function setupNavigation() {
+            document.addEventListener("click", (e) => {
+                const el = e.target.closest("[data-route]");
+                if (el) { e.preventDefault(); navigateTo(el.dataset.route); }
+            });
+            document.getElementById("menuToggle").addEventListener("click", () => {
+                document.getElementById("navLinks").classList.toggle("open");
+            });
+        }
+
+        function stopAdUnlockTimer() {
+            clearInterval(adUnlockTimer);
+            adUnlockTimer = null;
+        }
+
+        function openPdfWithAdLock(item) {
+            const pdfUrl = getMaterialPdfUrl(item);
+            if (!pdfUrl) {
+                showToast("No PDF attached to this material yet.");
+                return;
+            }
+            if (unlockedPdfIds.has(item.id)) {
+                window.open(pdfUrl, "_blank", "noopener,noreferrer");
+                return;
+            }
+
+            pendingUnlockItem = item;
+            adSecondsLeft = 5;
+            adSponsorClicked = false;
+
+            const confirmBtn = document.getElementById("confirmUnlockPdfBtn");
+            const countdownEl = document.getElementById("adCountdownText");
+            document.getElementById("adUnlockTitle").textContent = `${item.title} (${item.pdfName || "PDF"})`;
+            confirmBtn.disabled = true;
+            countdownEl.textContent = `Ad 1/1 ready in ${adSecondsLeft}s...`;
+            document.getElementById("adUnlockModal").classList.remove("hidden");
+
+            stopAdUnlockTimer();
+            adUnlockTimer = setInterval(() => {
+                adSecondsLeft -= 1;
+                if (adSecondsLeft <= 0) {
+                    stopAdUnlockTimer();
+                    updateAdUnlockButton();
+                } else {
+                    countdownEl.textContent = `Ad 1/1 ready in ${adSecondsLeft}s...`;
+                }
+            }, 1000);
+        }
+
+        function updateAdUnlockButton() {
+            const confirmBtn = document.getElementById("confirmUnlockPdfBtn");
+            const countdownEl = document.getElementById("adCountdownText");
+            if (adSecondsLeft <= 0 || adSponsorClicked) {
+                confirmBtn.disabled = false;
+                countdownEl.textContent = "Ad 1/1 completed. Tap below to open PDF.";
+            }
+        }
+
+        function setupAdUnlockModal() {
+            const closeModal = () => {
+                stopAdUnlockTimer();
+                pendingUnlockItem = null;
+                document.getElementById("adUnlockModal").classList.add("hidden");
+            };
+            document.getElementById("closeAdUnlockBtn").onclick = closeModal;
+            document.getElementById("cancelAdUnlockBtn").onclick = closeModal;
+
+            document.getElementById("sponsorAdBtn").onclick = () => {
+                adSponsorClicked = true;
+                updateAdUnlockButton();
+                showToast("Sponsor ad 1/1 counted.");
+            };
+
+            document.getElementById("confirmUnlockPdfBtn").onclick = () => {
+                if (!pendingUnlockItem) return;
+                const item = pendingUnlockItem;
+                const pdfUrl = getMaterialPdfUrl(item);
+                unlockedPdfIds.add(item.id);
+                closeModal();
+                rerenderAllCatalogs();
+                if (pdfUrl) {
+                    window.open(pdfUrl, "_blank", "noopener,noreferrer");
+                }
+                showToast("PDF unlocked!");
+            };
+        }
+
+        function openMaterialModal(item) {
+            const pdfUrl = getMaterialPdfUrl(item);
+            const isUnlocked = unlockedPdfIds.has(item.id);
+            document.getElementById("modalClassBadge").textContent = `Class ${item.classLevel}`;
+            document.getElementById("modalTitle").textContent = item.title;
+            document.getElementById("modalMeta").textContent = `${item.subject} • ${item.type} • ${item.year} B.S.`;
+            document.getElementById("modalSummary").textContent = item.summary;
+
+            const actionBtn = document.getElementById("modalPdfActionBtn");
+            const noteEl = document.getElementById("modalPdfNote");
+            if (pdfUrl) {
+                actionBtn.classList.remove("hidden");
+                actionBtn.textContent = isUnlocked ? "Open PDF" : "Unlock PDF (1 Ad)";
+                actionBtn.onclick = () => openPdfWithAdLock(item);
+                noteEl.textContent = isUnlocked
+                    ? `Unlocked (${item.pdfName || "PDF"}).`
+                    : `Locked: complete 1 ad unlock to open ${item.pdfName || "PDF"}.`;
+            } else {
+                actionBtn.classList.add("hidden");
+                actionBtn.onclick = null;
+                noteEl.textContent = "No PDF attached yet. Add a PDF file or URL in Admin.";
+            }
+            document.getElementById("previewModal").classList.remove("hidden");
+        }
+
+        function createMaterialCard(item) {
+            const pdfUrl = getMaterialPdfUrl(item);
+            const isUnlocked = unlockedPdfIds.has(item.id);
+            const card = document.createElement("div");
+            card.className = "material-card";
+            card.innerHTML = `
+                <div>
+                    <div class="badge-row">
+                        <span class="badge">Class ${item.classLevel}</span>
+                        <span class="badge badge-year">${item.year} B.S.</span>
+                        ${pdfUrl ? `<span class="badge ${isUnlocked ? "badge-unlocked" : "badge-pdf"}">${isUnlocked ? "PDF Unlocked" : "1 Ad Lock PDF"}</span>` : ""}
+                    </div>
+                    <h3>${item.title}</h3>
+                    <p><strong>${item.subject}</strong> • ${item.type}</p>
+                    <p>${item.summary}</p>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-outline btn-sm view-btn">Open</button>
+                    ${pdfUrl ? `<button type="button" class="btn btn-primary btn-sm pdf-btn">${isUnlocked ? "Open PDF" : "Unlock PDF (1 Ad)"}</button>` : ""}
+                </div>
+            `;
+            card.querySelector(".view-btn").addEventListener("click", () => openMaterialModal(item));
+            const pdfBtn = card.querySelector(".pdf-btn");
+            if (pdfBtn) {
+                pdfBtn.addEventListener("click", () => openPdfWithAdLock(item));
+            }
+            return card;
+        }
+
+        function renderFeatured() {
+            const c = document.getElementById("featuredMaterials");
+            c.innerHTML = "";
+            materials.slice(0, 6).forEach(m => c.appendChild(createMaterialCard(m)));
+        }
+
+        function renderClass12Qa() {
+            const list = document.getElementById("class12QaList");
+            list.innerHTML = CLASS12_QA_BANK.map((item, i) => `
+                <details class="qa-item" ${i === 0 ? "open" : ""}>
+                    <summary><span><strong style="color:var(--primary);">[${item.subject}]</strong> Q${i + 1}: ${item.q}</span></summary>
+                    <div class="qa-answer"><strong>Answer:</strong> ${item.a}</div>
+                </details>
+            `).join("");
+        }
+
+        function renderClassPage(cls) {
+            const titles = {
+                "8": ["Class 8 (BLE)", "Basic Level Examination notes and model sets."],
+                "9": ["Class 9", "Notes and past papers for Class 9."],
+                "10": ["Class 10 (SEE)", "SEE board preparation notes, model sets, and past papers."],
+                "11": ["Class 11 (NEB)", "NEB Science & Management notes and chapter questions."],
+                "12": ["Class 12 (NEB)", "Board notes, past papers, and expandable Q&A below."]
+            };
+            document.getElementById("classTitle").textContent = titles[cls][0];
+            document.getElementById("classSubtitle").textContent = titles[cls][1];
+            document.getElementById("class12QaSection").classList.toggle("hidden", cls !== "12");
+
+            const items = materials.filter(m => m.classLevel === cls);
+            const subjects = ["All", ...new Set(items.map(m => m.subject))];
+            const years = ["All", ...new Set(items.map(m => m.year))].sort().reverse();
+
+            const sSel = document.getElementById("classSubjectFilter");
+            sSel.innerHTML = subjects.map(s => `<option value="${s}">${s === "All" ? "All Subjects" : s}</option>`).join("");
+            document.getElementById("classYearFilter").innerHTML = years.map(y => `<option value="${y}">${y === "All" ? "All Years" : y + " B.S."}</option>`).join("");
+
+            const chips = document.getElementById("classSubjectChips");
+            chips.innerHTML = "";
+            subjects.forEach((s, i) => {
+                const b = document.createElement("button");
+                b.className = "chip" + (i === 0 ? " active" : "");
+                b.textContent = s;
+                b.onclick = () => {
+                    document.querySelectorAll("#classSubjectChips .chip").forEach(c => c.classList.remove("active"));
+                    b.classList.add("active"); sSel.value = s; renderClassFilteredGrid();
+                };
+                chips.appendChild(b);
+            });
+            renderClassFilteredGrid();
+        }
+
+        function renderClassFilteredGrid() {
+            const subj = document.getElementById("classSubjectFilter").value;
+            const type = document.getElementById("classTypeFilter").value;
+            const year = document.getElementById("classYearFilter").value;
+            const list = materials.filter(m => m.classLevel === currentClassView && (subj === "All" || m.subject === subj) && (type === "All" || m.type === type) && (year === "All" || m.year === year));
+            const grid = document.getElementById("classMaterialsGrid");
+            grid.innerHTML = "";
+            if (!list.length) { grid.innerHTML = `<div class="card"><p>No materials found for these filters.</p></div>`; return; }
+            list.forEach(m => grid.appendChild(createMaterialCard(m)));
+        }
+
+        function populateFilterOptions() {
+            const subjects = ["All", ...new Set(materials.map(m => m.subject))];
+            const years = ["All", ...new Set(materials.map(m => m.year))].sort().reverse();
+            document.getElementById("libSubjectFilter").innerHTML = subjects.map(s => `<option value="${s}">${s === "All" ? "All Subjects" : s}</option>`).join("");
+            document.getElementById("libYearFilter").innerHTML = years.map(y => `<option value="${y}">${y === "All" ? "All Years" : y + " B.S."}</option>`).join("");
+        }
+
+        function renderLibrary() {
+            const q = document.getElementById("libSearchInput").value.trim().toLowerCase();
+            const cls = document.getElementById("libClassFilter").value;
+            const subj = document.getElementById("libSubjectFilter").value;
+            const type = document.getElementById("libTypeFilter").value;
+            const year = document.getElementById("libYearFilter").value;
+
+            const filtered = materials.filter(m =>
+                (!q || m.title.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q) || m.summary.toLowerCase().includes(q)) &&
+                (cls === "All" || m.classLevel === cls) &&
+                (subj === "All" || m.subject === subj) &&
+                (type === "All" || m.type === type) &&
+                (year === "All" || m.year === year)
+            );
+            document.getElementById("libResultCount").textContent = `Showing ${filtered.length} material${filtered.length === 1 ? "" : "s"}`;
+            const grid = document.getElementById("libraryMaterialsGrid");
+            grid.innerHTML = "";
+            if (!filtered.length) { grid.innerHTML = `<div class="card"><p>No resources found.</p></div>`; return; }
+            filtered.forEach(m => grid.appendChild(createMaterialCard(m)));
+        }
+
+        function setupSearchAndFilters() {
+            document.getElementById("heroSearchBtn").onclick = () => {
+                document.getElementById("libSearchInput").value = document.getElementById("heroSearchInput").value;
+                navigateTo("library"); renderLibrary();
+            };
+            document.getElementById("heroSearchInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("heroSearchBtn").click(); });
+            ["libSearchInput","libClassFilter","libSubjectFilter","libTypeFilter","libYearFilter"].forEach(id => {
+                document.getElementById(id).addEventListener("input", renderLibrary);
+                document.getElementById(id).addEventListener("change", renderLibrary);
+            });
+            ["classSubjectFilter","classTypeFilter","classYearFilter"].forEach(id => {
+                document.getElementById(id).addEventListener("change", renderClassFilteredGrid);
+            });
+            document.getElementById("resetFiltersBtn").onclick = () => {
+                document.getElementById("libSearchInput").value = "";
+                document.getElementById("libClassFilter").value = "All";
+                document.getElementById("libSubjectFilter").value = "All";
+                document.getElementById("libTypeFilter").value = "All";
+                document.getElementById("libYearFilter").value = "All";
+                renderLibrary();
+            };
+        }
+
+        function setupModals() {
+            document.getElementById("closePreviewBtn").onclick = () => document.getElementById("previewModal").classList.add("hidden");
+            document.getElementById("closePreviewBtn2").onclick = () => document.getElementById("previewModal").classList.add("hidden");
+            document.getElementById("openAuthBtn").onclick = () => document.getElementById("authModal").classList.remove("hidden");
+            document.getElementById("closeAuthBtn").onclick = () => document.getElementById("authModal").classList.add("hidden");
+            document.getElementById("loginForm").onsubmit = (e) => {
+                e.preventDefault(); document.getElementById("authModal").classList.add("hidden");
+                showToast("UI Demo only — connect a backend for real login.");
+            };
+        }
+
+        function setupQuiz() {
+            document.getElementById("startQuizBtn").onclick = startQuiz;
+            document.getElementById("prevQuestionBtn").onclick = () => { if (currentQIndex > 0) { currentQIndex--; renderQuizQuestion(); } };
+            document.getElementById("nextQuestionBtn").onclick = () => { if (currentQIndex < quizQuestions.length - 1) { currentQIndex++; renderQuizQuestion(); } };
+            document.getElementById("submitQuizBtn").onclick = finishQuiz;
+            document.getElementById("retakeQuizBtn").onclick = () => {
+                document.getElementById("quizResult").classList.add("hidden");
+                document.getElementById("quizSetup").classList.remove("hidden");
+            };
+        }
+
+        function startQuiz() {
+            const cls = document.getElementById("quizClass").value;
+            secondsRemaining = parseInt(document.getElementById("quizDuration").value, 10);
+            quizQuestions = cls === "All" ? [...MCQ_BANK] : MCQ_BANK.filter(q => q.classLevel === cls);
+            if (!quizQuestions.length) quizQuestions = [...MCQ_BANK];
+            currentQIndex = 0; userAnswers = new Array(quizQuestions.length).fill(null);
+
+            document.getElementById("quizSetup").classList.add("hidden");
+            document.getElementById("quizResult").classList.add("hidden");
+            document.getElementById("quizActive").classList.remove("hidden");
+
+            clearInterval(quizTimerInterval);
+            updateTimerDisplay();
+            quizTimerInterval = setInterval(() => { secondsRemaining--; updateTimerDisplay(); if (secondsRemaining <= 0) finishQuiz(); }, 1000);
+            renderQuizQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(secondsRemaining / 60)).padStart(2, "0");
+            const s = String(secondsRemaining % 60).padStart(2, "0");
+            document.getElementById("quizTimer").textContent = `${m}:${s}`;
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQIndex];
+            document.getElementById("quizProgress").textContent = `Question ${currentQIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById("quizProgressBar").style.width = `${((currentQIndex + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById("quizQuestionText").textContent = q.question;
+
+            const box = document.getElementById("quizOptions");
+            box.innerHTML = "";
+            q.options.forEach((opt, i) => {
+                const b = document.createElement("button");
+                b.className = "option-btn" + (userAnswers[currentQIndex] === i ? " selected" : "");
+                b.textContent = opt;
+                b.onclick = () => { userAnswers[currentQIndex] = i; renderQuizQuestion(); };
+                box.appendChild(b);
+            });
+
+            const last = currentQIndex === quizQuestions.length - 1;
+            document.getElementById("prevQuestionBtn").disabled = currentQIndex === 0;
+            document.getElementById("nextQuestionBtn").classList.toggle("hidden", last);
+            document.getElementById("submitQuizBtn").classList.toggle("hidden", !last);
+        }
+
+        function finishQuiz() {
+            clearInterval(quizTimerInterval);
+            let score = 0;
+            const rev = document.getElementById("answerReview");
+            rev.innerHTML = "";
+            quizQuestions.forEach((q, i) => {
+                const ok = userAnswers[i] === q.answer;
+                if (ok) score++;
+                rev.innerHTML += `<div class="review-item ${ok ? "correct" : "wrong"}"><strong>Q${i+1}: ${q.question}</strong><br>Your answer: ${userAnswers[i] !== null ? q.options[userAnswers[i]] : "Skipped"} • Correct: <strong>${q.options[q.answer]}</strong></div>`;
+            });
+            document.getElementById("scorePercentage").textContent = `${Math.round((score / quizQuestions.length) * 100)}%`;
+            document.getElementById("scoreDetails").textContent = `${score} out of ${quizQuestions.length} correct.`;
+            document.getElementById("quizActive").classList.add("hidden");
+            document.getElementById("quizResult").classList.remove("hidden");
+        }
+
+        function setupAdmin() {
+            const pdfInput = document.getElementById("admPdfInput");
+            const pdfUrlInput = document.getElementById("admPdfUrl");
+            const statusEl = document.getElementById("admPdfStatus");
+
+            pdfInput.addEventListener("change", () => {
+                const file = pdfInput.files && pdfInput.files[0];
+                if (pendingPdfBlobUrl) {
+                    URL.revokeObjectURL(pendingPdfBlobUrl);
+                    pendingPdfBlobUrl = null;
+                    pendingPdfName = null;
+                }
+                if (!file) {
+                    statusEl.textContent = pdfUrlInput.value.trim() ? "Using PDF URL." : "No PDF selected yet.";
+                    return;
+                }
+                pendingPdfBlobUrl = URL.createObjectURL(file);
+                pendingPdfName = file.name;
+                statusEl.textContent = `Session PDF ready: ${file.name}`;
+            });
+
+            pdfUrlInput.addEventListener("input", () => {
+                if (!pendingPdfName) {
+                    statusEl.textContent = pdfUrlInput.value.trim() ? "Using PDF URL." : "No PDF selected yet.";
+                }
+            });
+
+            document.getElementById("adminMaterialForm").onsubmit = (e) => {
+                e.preventDefault();
+                const id = Date.now();
+                const directUrl = pdfUrlInput.value.trim() || null;
+                const finalUrl = directUrl || pendingPdfBlobUrl || null;
+
+                if (pendingPdfBlobUrl) {
+                    sessionPdfMap.set(id, pendingPdfBlobUrl);
+                }
+
+                materials.unshift({
+                    id,
+                    title: document.getElementById("admTitle").value.trim(),
+                    classLevel: document.getElementById("admClass").value,
+                    subject: document.getElementById("admSubject").value.trim(),
+                    type: document.getElementById("admType").value,
+                    year: document.getElementById("admYear").value.trim(),
+                    summary: document.getElementById("admSummary").value.trim(),
+                    pdfUrl: directUrl,
+                    pdfName: pendingPdfName || (directUrl ? "PDF Link" : null)
+                });
+                saveMaterials(); rerenderAllCatalogs();
+                e.target.reset();
+                pendingPdfBlobUrl = null;
+                pendingPdfName = null;
+                statusEl.textContent = "No PDF selected yet.";
+                showToast(finalUrl ? "Added material with 1-Ad Lock PDF!" : "Added material to local catalog.");
+            };
+        }
+
+        function renderAdminTable() {
+            document.getElementById("adminCount").textContent = materials.length;
+            const tbody = document.getElementById("adminTableBody");
+            tbody.innerHTML = "";
+            materials.forEach(m => {
+                const hasPdf = Boolean(getMaterialPdfUrl(m));
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td>${m.title}</td><td>${m.classLevel}</td><td>${hasPdf ? "PDF" : "—"}</td><td><button class="btn btn-danger btn-sm">Delete</button></td>`;
+                tr.querySelector("button").onclick = () => {
+                    const blobUrl = sessionPdfMap.get(m.id);
+                    if (blobUrl) {
+                        URL.revokeObjectURL(blobUrl);
+                        sessionPdfMap.delete(m.id);
+                    }
+                    unlockedPdfIds.delete(m.id);
+                    materials = materials.filter(x => x.id !== m.id);
+                    saveMaterials(); rerenderAllCatalogs();
+                };
+                tbody.appendChild(tr);
+            });
+        }
+
+        function setupContact() {
+            document.getElementById("contactForm").onsubmit = (e) => {
+                e.preventDefault();
+                document.getElementById("contactStatus").textContent = "Message received (demo mode).";
+                e.target.reset();
+            };
+        }
+    </script>
+</body>
+</html>
